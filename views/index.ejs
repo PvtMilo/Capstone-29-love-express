@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Express</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="input-form">
+        <div class="content-wrapper">
+        <% if (!data) {%>
+        <h1 class="title">Love Express</h1>
+            <form action="/form-data" method="post">
+                <label>Enter Your First Name</label>
+                <input type="text" name="username"/>
+                <label>Select Your Gender</label>
+                    <select select name="gender" id="gender-selections">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                    <button type="submit">Submit</button>
+            </form>
+        <%} else {%>
+        <h1><%= username + " " + "You have found a match!" %></h1>
+        <p>
+        <% for (const key in data.name ) { %>
+          <%- data.name[key] %>
+            <%} %>
+        </p>
+        <img src="<%= data.picture.large %>" alt="matched">
+        <p><%= "age :" + " " +  data.dob.age %></p>
+
+        <% } %>
+
+        </div>
+    </section>
+
+  </body>
+</html>
