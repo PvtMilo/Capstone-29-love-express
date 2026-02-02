@@ -6,35 +6,63 @@
     <title>Love Express</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
+
   <body>
     <section class="input-form">
-        <div class="content-wrapper">
-        <% if (!data) {%>
-        <h1 class="title">Love Express</h1>
-            <form action="/form-data" method="post">
-                <label>Enter Your First Name</label>
-                <input type="text" name="username"/>
-                <label>Select Your Gender</label>
-                    <select select name="gender" id="gender-selections">
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                    </select>
-                    <button type="submit">Submit</button>
+      <div class="content-wrapper">
+        <% if (!data) { %>
+          <h1 class="title">Love Express</h1>
+          <span><%= error %></span>
+
+          <form action="/form-data" method="post">
+            <label>Enter Your First Name</label>
+            <input type="text" name="username" required />
+
+            <label>Select Your Gender</label>
+            <select name="gender" id="gender-selections" required>
+              <option value="" selected disabled>Select Your Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+
+            <button class="submit btn" type="submit">Submit</button>
+          </form>
+        <% } else { %>
+          <h1 id="timed-loading" class="visible-element">LOADING ...</h1>
+          <div id="content" class="hidden-element">
+            <h1>You Have Found a Match!</h1>
+
+            <div class="data-container">
+              <img src="<%= data.picture.large %>" alt="matched" />
+              <div class="bio-container">
+                <p><%= "Name : " + data.name.title + " " + data.name.first + " " + data.name.last %></p>
+                <p><%= "Age : " + data.dob.age %></p>
+                <p><%= "City : " + data.location.city %></p>
+                <p><%= "State : " + data.location.state %></p>
+                <p><%= "Country : " + data.location.country %></p>
+              </div>
+            </div>
+
+            <form class="submit-container" action="/" method="get">
+              <button class="done btn" type="submit">Done</button>
             </form>
-        <%} else {%>
-        <h1><%= username + " " + "You have found a match!" %></h1>
-        <p>
-        <% for (const key in data.name ) { %>
-          <%- data.name[key] %>
-            <%} %>
-        </p>
-        <img src="<%= data.picture.large %>" alt="matched">
-        <p><%= "age :" + " " +  data.dob.age %></p>
-
+          </div>
         <% } %>
-
-        </div>
+      </div>
     </section>
-
+  <script>
+    function loadingContent(){
+      const loading = document.getElementById("timed-loading")
+      const element = document.getElementById("content")
+      setTimeout(()=> {
+        loading.classList.remove("visible-element")
+        loading.classList.add("hidden-element")
+        element.classList.remove("hidden-element")
+        element.classList.add("match-container")
+      }, 2000)
+    }
+    loadingContent()
+  </script>
   </body>
+
 </html>
